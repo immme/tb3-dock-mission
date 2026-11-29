@@ -1,6 +1,6 @@
 # AMR 작업대 정밀 도킹 (TurtleBot3)
 
-Nav2로 작업대 사이를 주행하고, 작업대 앞 V자 표지를 LiDAR로 찾아 정밀 도킹하며, 링크가 끊기거나 드라이버 쪽 고장이 나도 멈추고 · 보고하고 · 이어 가는 임무를 만든다.
+Nav2로 작업대 사이를 주행하고, 작업대 앞 V자 표지(V판)를 LiDAR로 찾아 정밀 도킹하며, 링크가 끊기거나 드라이버 쪽 고장이 나도 멈추고 · 보고하고 · 이어 가는 임무를 만든다.
 
 > **In short:** A TurtleBot3 mission that visits workstations, finds a V-shaped marker with a 2D LiDAR and docks in front of it with Nav2 docking, and pauses, reports and resumes when the Wi-Fi link or the driver below it fails.
 
