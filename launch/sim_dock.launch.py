@@ -7,8 +7,10 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 
 
 def generate_launch_description():
@@ -20,9 +22,13 @@ def generate_launch_description():
             os.path.join(tb3_nav, 'launch', 'navigation2.launch.py')),
         launch_arguments={
             'use_sim_time': 'True',
-            'map': os.path.join(pkg, 'maps', 'tb3_world.yaml'),
+            'map': LaunchConfiguration('map'),
             'params_file': os.path.join(pkg, 'config', 'nav2_burger_sim_dock.yaml'),
         }.items(),
     )
 
-    return LaunchDescription([nav2])
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'map',
+            default_value=os.path.join(pkg, 'maps', 'tb3_world.yaml')),
+        nav2])
