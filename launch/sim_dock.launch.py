@@ -23,12 +23,14 @@ def generate_launch_description():
         launch_arguments={
             'use_sim_time': 'True',
             'map': LaunchConfiguration('map'),
-            'params_file': os.path.join(pkg, 'config', 'nav2_burger_sim_dock.yaml'),
-        }.items(),
+            'params_file': LaunchConfiguration('params_file')}.items(),
     )
 
     return LaunchDescription([
         DeclareLaunchArgument(
             'map',
             default_value=os.path.join(pkg, 'maps', 'tb3_world.yaml')),
+        DeclareLaunchArgument(
+            'params_file',
+            default_value=os.path.join(pkg, 'config', 'nav2_burger_sim_dock.yaml')),
         nav2])
